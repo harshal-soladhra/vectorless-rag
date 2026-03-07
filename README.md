@@ -5,61 +5,64 @@ A reasoning-based Retrieval-Augmented Generation (RAG) system that mimics human 
 ## ✨ Features
 
 - **Reasoning-based Retrieval**: Iteratively decides where to look next based on the evolving context of the question.
+- **Interactive UI**: A modern, unique dark-themed dashboard (Black, Red, White) for seamless document interaction.
 - **Hierarchical Indexing**: Represents documents as a tree structure (PageIndex), preserving semantic integrity.
 - **In-Context Index**: Operates directly within the LLM's active reasoning context.
-- **Hallucination Protection**: Strict prompting strategy to ensure factual accuracy and reasoning before actions.
 - **No Vector DB Required**: Completely eliminates the need for embedding and vector search.
+- **Process Visualization**: Real-time visualization of the reasoning engine's traversal path and logic.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
 - Python 3.9+
+- Node.js & npm (for the frontend)
 - Hugging Face API Key (provided in `.env`)
 
 ### Installation
 
 1. Clone the repository:
-   ```bash`
+   ```bash
    git clone <repository-url>
    cd vectorless-RAG
    ```
 
-2. Create and activate a virtual environment:
-   ```powershell
-   # Windows
+2. **Backend Setup**:
+   ```bash
+   # Create and activate venv
    python -m venv venv
    .\venv\Scripts\Activate.ps1
+   
+   # Install dependencies
+   pip install -r requirements.txt
    ```
 
-3. Install dependencies:
+3. **Frontend Setup**:
    ```bash
-   pip install -r requirements.txt
+   cd frontend
+   npm install
    ```
 
 ### Running the Application
 
-1. Start the FastAPI server:
+1. **Start the Backend**:
    ```bash
+   # From the root directory
    python main.py
    ```
 
-2. Open your browser and navigate to:
-   [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+2. **Start the Frontend**:
+   ```bash
+   # From the frontend directory
+   npm run dev
+   ```
 
-### Usage Workflow
-
-1. **Upload & Query**: Use the `/upload-and-query` endpoint. 
-   - Upload a PDF file.
-   - Provide your `question` as a form field.
-2. **Analyze**: View the `reasoning_steps` in the JSON response to see how the model navigated your document and reached the answer.
+3. Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`).
 
 ## 🛠️ Technology Stack
 
-- **FastAPI**: Modern, fast (high-performance) web framework.
-- **Mistral-7B (via Hugging Face)**: State-of-the-art open-source LLM for reasoning.
-- **PyMuPDF**: High-performance PDF parsing.
-- **Pydantic**: Data validation and setting management.
+- **Backend**: FastAPI, Mistral-7B (via Hugging Face), PyMuPDF.
+- **Frontend**: React, Tailwind CSS, Framer Motion, Lucide Icons.
 
 ## 📝 License
 

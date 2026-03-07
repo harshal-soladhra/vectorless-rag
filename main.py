@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException, Form
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Dict
 import os
@@ -10,6 +11,15 @@ from parser import parse_pdf_to_toc
 from reasoner import ReasoningEngine
 
 app = FastAPI(title="Vectorless RAG (PageIndex)")
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # For development, allow all. In production, specify the frontend URL.
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # In-memory storage (not needed for single-step but kept for PageNode structure)
 document_store: Dict[str, PageNode] = {}
